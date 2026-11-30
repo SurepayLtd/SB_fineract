@@ -281,7 +281,12 @@ public class GnugridCreditReportIntegrationWritePlatformServiceImpl implements G
     private CrbProviderResult creditReport(Client client, Integer reportFormat, Integer reportAction) {
 
         final CrbReportFormat crbReportFormat = CrbReportFormat.fromInt(reportFormat);
-        final CrbReportAction crbReportAction = CrbReportAction.fromInt(reportAction);
+
+        CrbReportAction crbReportAction = null;
+
+        if (crbReportFormat.equals(CrbReportFormat.PDF)) {
+            crbReportAction = CrbReportAction.fromInt(reportAction);
+        }
 
         final LegalForm legalForm = LegalForm.fromInt(client.getLegalForm());
 
@@ -354,7 +359,12 @@ public class GnugridCreditReportIntegrationWritePlatformServiceImpl implements G
     private CrbProviderResult kycReport(Client client, Integer reportFormat, Integer reportAction){
 
         CrbReportFormat crbReportFormat = CrbReportFormat.fromInt(reportFormat);
-        final CrbReportAction crbReportAction = CrbReportAction.fromInt(reportAction);
+
+        CrbReportAction crbReportAction = null;
+
+        if (crbReportFormat.equals(CrbReportFormat.PDF)) {
+            crbReportAction = CrbReportAction.fromInt(reportAction);
+        }
 
 
         final LegalForm legalForm = LegalForm.fromInt(client.getLegalForm());

@@ -31,7 +31,7 @@ import org.apache.fineract.organisation.monetary.data.CurrencyData;
  */
 @Getter
 @EqualsAndHashCode
-@RequiredArgsConstructor
+//@RequiredArgsConstructor
 public class PortfolioAccountData implements Serializable {
 
     private final Long id;
@@ -54,7 +54,7 @@ public class PortfolioAccountData implements Serializable {
 
     public PortfolioAccountData(final Long id, final String accountNo, final String externalId, final Long groupId, final String groupName,
             final Long clientId, final String clientName, final Long productId, final String productName, final Long fieldOfficerId,
-            final String fieldOfficerName, final CurrencyData currency) {
+            final String fieldOfficerName, final CurrencyData currency, final BigDecimal amtForTransfer) {
         this.id = id;
         this.accountNo = accountNo;
         this.externalId = externalId;
@@ -67,7 +67,7 @@ public class PortfolioAccountData implements Serializable {
         this.fieldOfficerId = fieldOfficerId;
         this.fieldOfficerName = fieldOfficerName;
         this.currency = currency;
-        this.amtForTransfer = null;
+        this.amtForTransfer = amtForTransfer;
     }
 
     public String getCurrencyCodeFromCurrency() {

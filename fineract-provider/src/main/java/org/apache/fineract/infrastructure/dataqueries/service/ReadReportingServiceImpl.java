@@ -465,6 +465,7 @@ public class ReadReportingServiceImpl implements ReadReportingService {
         String description = null;
         Boolean coreReport = null;
         Boolean useReport = null;
+        Boolean selfService = null;
         String reportSql = null;
 
         Long prevReportId = (long) -1234;
@@ -485,7 +486,7 @@ public class ReadReportingServiceImpl implements ReadReportingService {
                 } else {
                     // write report entry
                     reportList.add(new ReportData(reportId, reportName, reportType, reportSubType, reportCategory, description, reportSql,
-                            coreReport, useReport, reportParameters));
+                            coreReport, useReport,selfService, reportParameters));
                 }
 
                 prevReportId = rpJoin.getReportId();
@@ -499,6 +500,7 @@ public class ReadReportingServiceImpl implements ReadReportingService {
                 reportSql = rpJoin.getReportSql();
                 coreReport = rpJoin.getCoreReport();
                 useReport = rpJoin.getUseReport();
+                selfService = rpJoin.getSelfService();
 
                 if (rpJoin.getReportParameterId() != null) {
                     // report has at least one parameter
@@ -513,7 +515,7 @@ public class ReadReportingServiceImpl implements ReadReportingService {
         }
         // write last report
         reportList.add(new ReportData(reportId, reportName, reportType, reportSubType, reportCategory, description, reportSql, coreReport,
-                useReport, reportParameters));
+                useReport, selfService, reportParameters));
 
         return reportList;
     }
@@ -531,7 +533,7 @@ public class ReadReportingServiceImpl implements ReadReportingService {
         public String schema(final Long reportId) {
 
             String sql = "select r.id as reportId, r.report_name as reportName, r.report_type as reportType, "
-                    + " r.report_subtype as reportSubType, r.report_category as reportCategory, r.description, r.core_report as coreReport, r.use_report as useReport, "
+                    + " r.report_subtype as reportSubType, r.report_category as reportCategory, r.description, r.core_report as coreReport, r.use_report as useReport, r.self_service_user_report as selfService, "
                     + " rp.id as reportParameterId, rp.parameter_id as parameterId, rp.report_parameter_name as reportParameterName, p.parameter_name as parameterName";
 
             if (reportId != null) {
@@ -568,6 +570,8 @@ public class ReadReportingServiceImpl implements ReadReportingService {
             final String description = rs.getString("description");
             final Boolean coreReport = rs.getBoolean("coreReport");
             final Boolean useReport = rs.getBoolean("useReport");
+            final Boolean selfService = rs.getBoolean("selfService");
+
 
             String reportSql;
             // reportSql might not be on the select list of columns
@@ -583,7 +587,7 @@ public class ReadReportingServiceImpl implements ReadReportingService {
             final String parameterName = rs.getString("parameterName");
 
             return new ReportParameterJoinData(reportId, reportName, reportType, reportSubType, reportCategory, description, reportSql,
-                    coreReport, useReport, reportParameterId, parameterId, reportParameterName, parameterName);
+                    coreReport, useReport, selfService, reportParameterId, parameterId, reportParameterName, parameterName);
         }
     }
 

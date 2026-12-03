@@ -34,6 +34,8 @@ public final class ReportParameterJoinData {
     private final String reportSql;
     private final Boolean coreReport;
     private final Boolean useReport;
+    private final Boolean selfService;
+
 
     private final Long reportParameterId;
     private final Long parameterId;

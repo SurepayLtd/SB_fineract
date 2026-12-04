@@ -17,13 +17,13 @@
 #
 FROM azul/zulu-openjdk-alpine:25 AS builder
 
-RUN apk update && apk add wget
+RUN apt-get update && apt-get install -y wget && rm -rf /var/lib/apt/lists/*
 
-COPY . fineract
 WORKDIR /fineract
 
+COPY fineract-provider/build/libs/ fineract-provider/build/libs/
+COPY fineract-report/pentahoReports/ fineract-report/pentahoReports/
 
-RUN ./gradlew --no-daemon -q  -x compileTestJava -x test bootJar
 RUN mv /fineract/fineract-provider/build/libs/*.jar /fineract/fineract-provider/build/libs/fineract-provider.jar
 
 

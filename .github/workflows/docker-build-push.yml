@@ -3,10 +3,10 @@ name: Build and Push Docker Image
 on:
   push:
     branches:
-      - surepay-dev
+      - surepay-dev_bk_13_nov_2026 #surepay-dev
   pull_request:
     branches:
-      - surepay-dev
+      - surepay-dev_bk_13_nov_2026 #surepay-dev
 
 env:
   REGISTRY: docker.io

@@ -17,7 +17,7 @@
 #
 FROM azul/zulu-openjdk-alpine:25 AS builder
 
-RUN apt-get update && apt-get install -y wget && rm -rf /var/lib/apt/lists/*
+RUN apk update && apk add --no-cache wget
 
 WORKDIR /fineract
 

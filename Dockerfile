@@ -15,15 +15,15 @@
 # specific language governing permissions and limitations
 # under the License.
 #
-FROM azul/zulu-openjdk-alpine:17 AS builder
+FROM azul/zulu-openjdk-alpine:25 AS builder
 
-RUN apk update && apk add wget
+RUN apk update && apk add --no-cache wget
 
-COPY . fineract
 WORKDIR /fineract
 
+COPY fineract-provider/build/libs/ fineract-provider/build/libs/
+COPY fineract-report/pentahoReports/ fineract-report/pentahoReports/
 
-RUN ./gradlew --no-daemon -q  -x compileTestJava -x test bootJar
 RUN mv /fineract/fineract-provider/build/libs/*.jar /fineract/fineract-provider/build/libs/fineract-provider.jar
 
 
@@ -36,7 +36,7 @@ WORKDIR /app/libs
 RUN wget -q https://repo1.maven.org/maven2/mysql/mysql-connector-java/8.0.23/mysql-connector-java-8.0.23.jar
 # =========================================
 
-FROM azul/zulu-openjdk:17 as fineract
+FROM azul/zulu-openjdk:25 as fineract
 
 # RUN apk add --no-cache fontconfig
 COPY --from=builder /fineract/fineract-report/pentahoReports/*.properties /root/.mifosx/pentahoReports/

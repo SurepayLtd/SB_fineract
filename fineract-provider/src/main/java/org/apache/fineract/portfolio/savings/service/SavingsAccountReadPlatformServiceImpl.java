@@ -334,6 +334,8 @@ public class SavingsAccountReadPlatformServiceImpl implements SavingsAccountRead
             sqlBuilder.append("sa.closedon_date as closedOnDate,");
             sqlBuilder.append(
                     "sa.currency_code as currencyCode, sa.currency_digits as currencyDigits, sa.currency_multiplesof as inMultiplesOf, ");
+            sqlBuilder.append(
+                    "curr.display_symbol as displaySymbol, curr.name as currencyName, curr.internationalized_name_code as nameCode, ");
             sqlBuilder.append("sa.nominal_annual_interest_rate as nominalAnnualInterestRate, ");
             sqlBuilder.append("sa.interest_compounding_period_enum as interestCompoundingPeriodType, ");
             sqlBuilder.append("sa.interest_posting_period_enum as interestPostingPeriodType, ");
@@ -444,6 +446,9 @@ public class SavingsAccountReadPlatformServiceImpl implements SavingsAccountRead
             List<SavingsAccountData> savingsAccountDataList = new ArrayList<>();
             HashMap<String, Long> savingsMap = new HashMap<>();
             String currencyCode = null;
+            String displaySymbol = null;
+            String nameCode = null;
+            String currencyName = null;
             Integer currencyDigits = null;
             Integer inMultiplesOf = null;
             CurrencyData currency = null;
@@ -537,9 +542,12 @@ public class SavingsAccountReadPlatformServiceImpl implements SavingsAccountRead
                             activatedOnDate, null, null, null, closedOnDate, null, null, null);
 
                     currencyCode = rs.getString("currencyCode");
+                    displaySymbol = rs.getString("displaySymbol");
+                    nameCode = rs.getString("nameCode");
+                    currencyName = rs.getString("currencyName");
                     currencyDigits = JdbcSupport.getInteger(rs, "currencyDigits");
                     inMultiplesOf = JdbcSupport.getInteger(rs, "inMultiplesOf");
-                    currency = new CurrencyData(currencyCode, currencyDigits, inMultiplesOf);
+                    currency = new CurrencyData(currencyCode, currencyName, currencyDigits, inMultiplesOf, displaySymbol, nameCode);
 
                     final BigDecimal totalDeposits = JdbcSupport.getBigDecimalDefaultToNullIfZero(rs, "totalDeposits");
                     final BigDecimal totalWithdrawals = JdbcSupport.getBigDecimalDefaultToNullIfZero(rs, "totalWithdrawals");

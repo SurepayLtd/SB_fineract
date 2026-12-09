@@ -311,10 +311,11 @@ public interface LoanRepository extends JpaRepository<Loan, Long>, JpaSpecificat
             @Param("statuses") Collection<LoanStatus> statuses);
 
     @Query(FIND_LOAN_IDS_FOR_PERIODIC_ACCRUAL_PARTITION)
-    List<Long> findLoanIdsForPeriodicAccrualPartition(@Param("accountingType") Integer accountingType, @Param("tillDate") LocalDate tillDate, @Param("futureCharges") boolean futureCharges, @Param("afterLoanId") Long afterLoanId, Pageable pageable);
+    List<Long> findLoanIdsForPeriodicAccrualPartition(@Param("accountingType") AccountingRuleType accountingType, @Param("tillDate") LocalDate tillDate, @Param("futureCharges") boolean futureCharges, @Param("afterLoanId") Long afterLoanId, Pageable pageable);
 
     @Query(FIND_LOAN_IDS_FOR_PERIODIC_ACCRUAL_PAGE)
-    List<Long> findLoanIdsForPeriodicAccrualPage(@Param("accountingType") Integer accountingType, @Param("tillDate") LocalDate tillDate, @Param("futureCharges") boolean futureCharges, @Param("minAccountKey") Long minAccountKey, @Param("maxAccountKey") Long maxAccountKey, @Param("afterLoanId") Long afterLoanId, Pageable pageable);
+    List<Long> findLoanIdsForPeriodicAccrualPage(@Param("accountingType") AccountingRuleType accountingType, @Param("tillDate") LocalDate tillDate, @Param("futureCharges") boolean futureCharges, @Param("minAccountKey") Long minAccountKey, @Param("maxAccountKey") Long maxAccountKey, @Param("afterLoanId") Long afterLoanId, Pageable pageable);
+
     @Query("select loan.loanRepaymentScheduleDetail.enableIncomeCapitalization from Loan loan where loan.id = :loanId")
     Boolean isEnabledCapitalizedIncome(Long loanId);
 

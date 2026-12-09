@@ -2,6 +2,7 @@ package org.apache.fineract.portfolio.loanaccount.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.fineract.accounting.common.AccountingRuleType;
 import org.apache.fineract.portfolio.loanaccount.data.LoanAccrualData;
 import org.apache.fineract.portfolio.loanaccount.data.LoanAccrualPartition;
 import org.apache.fineract.portfolio.loanaccount.domain.LoanRepository;
@@ -24,6 +25,8 @@ public class LoanAccrualBatchReadServiceImpl implements LoanAccrualBatchReadServ
     public List<LoanAccrualPartition> retrieveLoanAccrualPartitions(int partitionSize, Integer accountingType, LocalDate tillDate, boolean futureCharges) {
         final List<LoanAccrualPartition> partitions = new ArrayList<>();
 
+        AccountingRuleType accountingRuleType = AccountingRuleType.fromInt(accountingType);
+
         Long afterLoanId = 0L;
         long partitionNumber = 0L;
 
@@ -31,7 +34,7 @@ public class LoanAccrualBatchReadServiceImpl implements LoanAccrualBatchReadServ
 
             final Pageable pageable = PageRequest.of(0, partitionSize);
 
-            final List<Long> loanIds = loanRepository.findLoanIdsForPeriodicAccrualPartition(accountingType, tillDate, futureCharges, afterLoanId, pageable);
+            final List<Long> loanIds = loanRepository.findLoanIdsForPeriodicAccrualPartition(accountingRuleType, tillDate, futureCharges, afterLoanId, pageable);
 
             if (loanIds.isEmpty()) {
                 break;
@@ -60,7 +63,10 @@ public class LoanAccrualBatchReadServiceImpl implements LoanAccrualBatchReadServ
     public List<LoanAccrualData> retrieveLoanAccrualPage(Long minAccountKey, Long maxAccountKey, Long afterLoanId, int pageSize, Integer accountingType, LocalDate tillDate, boolean futureCharges) {
         final Pageable pageable = PageRequest.of(0, pageSize);
 
-        List<Long> loanIds = loanRepository.findLoanIdsForPeriodicAccrualPage(accountingType, tillDate, futureCharges, minAccountKey, maxAccountKey, afterLoanId, pageable);
+        AccountingRuleType accountingRuleType = AccountingRuleType.fromInt(accountingType);
+
+
+        List<Long> loanIds = loanRepository.findLoanIdsForPeriodicAccrualPage(accountingRuleType, tillDate, futureCharges, minAccountKey, maxAccountKey, afterLoanId, pageable);
 
        return loanIds.stream()
                 .map(LoanAccrualData::new)
